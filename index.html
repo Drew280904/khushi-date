@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>A little question for Khushi 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#f4a9bd;--deep:#b84f73;--ink:#563642;--cream:#fff9f7;--line:#f4dce3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 10% 10%,#ffe2eb 0,transparent 28%),radial-gradient(circle at 90% 30%,#ffe9df 0,transparent 25%),var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .heart{position:absolute;bottom:-40px;color:#e98eaa;opacity:.45;animation:floatUp linear forwards}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+    .wrap{position:relative;z-index:1;width:min(100% - 32px,760px);margin:auto;padding:34px 0 60px}
+    .topline{text-align:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#b77b8d}
+    .hero{text-align:center;padding:48px 18px 35px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:#ffffffb8;color:#a45e75;font-size:.78rem}
+    h1,h2{font-family:"Playfair Display",serif;font-weight:500}
+    h1{font-size:clamp(3rem,10vw,5.5rem);line-height:1.02;margin:22px 0 14px;letter-spacing:-.04em}
+    h1 em{color:var(--deep);font-weight:500}
+    .intro{max-width:490px;margin:0 auto;color:#896b75;line-height:1.8;font-size:1rem}
+    .sparkle{display:block;color:#d98ca4;font-size:1.4rem;margin-top:22px}
+    .paper{background:#ffffffd9;border:1px solid #f5dfe6;border-radius:28px;box-shadow:0 20px 70px #9c526018;padding:clamp(20px,5vw,38px);margin:22px 0}
+    .section-kicker{text-transform:uppercase;letter-spacing:.2em;color:#bd8295;font-size:.68rem;text-align:center}
+    h2{text-align:center;font-size:clamp(1.9rem,6vw,2.7rem);margin:10px 0 8px}
+    .sub{text-align:center;color:#987d85;font-size:.9rem;line-height:1.7;margin:0 auto 24px;max-width:440px}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .photo{height:220px;border-radius:19px;overflow:hidden;position:relative;background:linear-gradient(145deg,#f9dce6,#fcefe7);border:1px solid #f3d9e1}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo .placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#b67b8e;gap:9px;font-size:.82rem;text-align:center;padding:12px}
+    .photo .placeholder b{font-size:2rem;font-weight:400}
+    .caption{text-align:center;color:#a77a89;font-family:"Playfair Display",serif;font-style:italic;margin:14px 0 0;font-size:1.05rem}
+    .question{padding:38px 22px;text-align:center;background:linear-gradient(145deg,#fff,#fff4f7)}
+    .question h2{font-size:clamp(2.1rem,7vw,3.3rem);line-height:1.15;margin:14px auto}
+    .question p{color:#987d85;line-height:1.7}
+    .buttons{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;min-height:58px;position:relative}
+    button{font:600 1rem "DM Sans",sans-serif;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .yes{background:linear-gradient(135deg,#d96f91,#bd4e75);color:white;padding:15px 34px;border-radius:99px;box-shadow:0 10px 24px #bd4e7540}
+    .yes:hover{transform:translateY(-3px);box-shadow:0 14px 28px #bd4e7550}
+    .no{background:#fff;color:#9c7884;border:1px solid #efd9e0;padding:14px 28px;border-radius:99px;position:relative}
+    .music{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 0;color:#987d85;font-size:.8rem}
+    .music button{background:#fff;border:1px solid var(--line);color:#a45e75;border-radius:99px;padding:9px 15px;font-size:.8rem}
+    .surprise{display:none;text-align:center;margin-top:25px;padding:25px 18px;border-radius:20px;background:#fff0f5;border:1px dashed #e9b2c3;animation:pop .5s ease}
+    .surprise.show{display:block}
+    .surprise h2{color:var(--deep);margin:0 0 10px}
+    .surprise p{margin:0;line-height:1.8;color:#805d6a}
+    @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+    footer{text-align:center;color:#b28b98;font-size:.75rem;padding:28px 0 0}
+    .tiny{font-size:.72rem;color:#b28b98;text-align:center;margin-top:18px}
+    @media(max-width:520px){.wrap{width:min(100% - 22px,760px);padding-top:24px}.hero{padding:38px 8px 25px}.photo{height:165px}.paper{border-radius:22px}.no{padding:13px 23px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="topline">a tiny note from someone who likes you</div>
+    <header class="hero">
+      <span class="eyebrow">♡ something just for you, Khushi ♡</span>
+      <h1>Hey, <em>Khushi.</em></h1>
+      <p class="intro">I was thinking… life is made of little moments, and I'd really like to make one more with you. So I made you this little corner of the internet.</p>
+      <span class="sparkle">✧ ✿ ✧</span>
+    </header>
+
+    <section class="paper" aria-label="Photo memories">
+      <div class="section-kicker">a few little moments</div>
+      <h2>Us, in little snapshots</h2>
+      <p class="sub">A couple of photos to make this feel a little more like us. Replace the sample frames with your favourite pictures.</p>
+      <div class="gallery">
+        <div class="photo"><img src="assets/photos/photo-1.jpg" alt="A favourite photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="placeholder"><b>♡</b><span>Add your first photo<br><small>assets/photos/photo-1.jpg</small></span></div></div>
+        <div class="photo"><img src="assets/photos/photo-2.jpg" alt="Another favourite photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="placeholder"><b>✿</b><span>Add your second photo<br><small>assets/photos/photo-2.jpg</small></span></div></div>
+      </div>
+      <p class="caption">hopefully, many more memories to come…</p>
+    </section>
+
+    <section class="paper question" id="question">
+      <div class="section-kicker">okay, here's the question</div>
+      <h2>Khushi, would you go on a date with me? 💗</h2>
+      <p>No pressure — just me hoping you'll say yes.</p>
+      <div class="buttons">
+        <button class="yes" id="yesBtn">Yes, I'd love to! 💕</button>
+        <button class="no" id="noBtn">No 🙈</button>
+      </div>
+      <div class="surprise" id="surprise" role="status" aria-live="polite">
+        <h2>YAY!! 🥹💗</h2>
+        <p>You've made me the happiest. It's a date, Khushi!<br><strong>I'll plan something lovely. Can't wait to see you. ♡</strong></p>
+      </div>
+      <div class="music">
+        <span>♫ a little background music</span>
+        <button id="musicBtn" type="button">Play music ▶</button>
+      </div>
+      <p class="tiny">Music starts only when you tap play — browsers block surprise autoplay.</p>
+    </section>
+    <footer>made with a little courage & a lot of 💗</footer>
+  </main>
+
+  <audio id="song" loop preload="none">
+    <source src="assets/music/your-song.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // Floating hearts
+    const heartLayer = document.getElementById('hearts');
+    const symbols = ['♡','♥','ღ','✧'];
+    function makeHeart(){
+      const h=document.createElement('span');
+      h.className='heart';
+      h.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      h.style.left=Math.random()*100+'%';
+      h.style.fontSize=(12+Math.random()*20)+'px';
+      const duration=8+Math.random()*8;
+      h.style.animationDuration=duration+'s';
+      heartLayer.appendChild(h);
+      setTimeout(()=>h.remove(),duration*1000);
+    }
+    for(let i=0;i<12;i++) setTimeout(makeHeart,i*450);
+    setInterval(makeHeart,900);
+
+    // Playful No button: moves away on hover, touch, or click.
+    const noBtn=document.getElementById('noBtn');
+    function dodge(){
+      const area=document.querySelector('.buttons');
+      const bounds=area.getBoundingClientRect();
+      const maxX=Math.max(0,Math.min(120,window.innerWidth-bounds.right+70));
+      const x=(Math.random()-.5)*Math.min(220,window.innerWidth*.55);
+      const y=(Math.random()-.5)*90;
+      noBtn.style.transform=`translate(${x}px, ${y}px)`;
+    }
+    noBtn.addEventListener('pointerenter',dodge);
+    noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+    noBtn.addEventListener('click',e=>{e.preventDefault();dodge();});
+
+    // Yes reveals the surprise.
+    document.getElementById('yesBtn').addEventListener('click',()=>{
+      document.getElementById('surprise').classList.add('show');
+      document.getElementById('surprise').scrollIntoView({behavior:'smooth',block:'center'});
+      for(let i=0;i<28;i++) setTimeout(makeHeart,i*65);
+      document.getElementById('yesBtn').textContent='You just made my day! 💖';
+    });
+
+    // Music controls
+    const song=document.getElementById('song');
+    const musicBtn=document.getElementById('musicBtn');
+    musicBtn.addEventListener('click',async()=>{
+      if(song.paused){
+        try{await song.play();musicBtn.textContent='Pause music ❚❚';}
+        catch(e){musicBtn.textContent='Add your MP3 first';}
+      }else{song.pause();musicBtn.textContent='Play music ▶';}
+    });
+  </script>
+</body>
+</html>
